@@ -1,0 +1,8 @@
+{
+  "title": "学习笔记",
+  "subtitle": "把学到的东西留下来",
+  "description": "这里是长期维护的学习笔记：一门课、一本书、一次实践，都可以沉淀成一章。内容全部用 Markdown 编写，新增一个文件，就多一个章节。",
+  "repo": "https://github.com/wenlian1/knowledge-base",
+  "branch": "main",
+  "sections": ["入门指南", "编程基础", "读书笔记"]
+}

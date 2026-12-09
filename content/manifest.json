@@ -1,0 +1,93 @@
+{
+  "site": {
+    "title": "学习笔记",
+    "subtitle": "把学到的东西留下来",
+    "description": "这里是长期维护的学习笔记：一门课、一本书、一次实践，都可以沉淀成一章。内容全部用 Markdown 编写，新增一个文件，就多一个章节。",
+    "repo": "https://github.com/wenlian1/knowledge-base",
+    "branch": "main",
+    "sections": [
+      "入门指南",
+      "编程基础",
+      "读书笔记"
+    ]
+  },
+  "generated": "2026-12-09T12:53:01.389Z",
+  "chapters": [
+    {
+      "slug": "basics/git-commands",
+      "file": "content/basics/git-commands.md",
+      "title": "Git 常用命令",
+      "section": "编程基础",
+      "order": 1,
+      "tags": [
+        "Git",
+        "版本控制"
+      ],
+      "description": "从初始化到推送，日常最常用的一组命令与场景。",
+      "updated": "2026-12-09",
+      "words": 812,
+      "searchText": "Git 常用命令\n仓库初始化\n git init # 在当前目录初始化仓库\ngit remote add origin <url> # 关联远程仓库\ngit clone <url> # 或者直接克隆已有仓库\n日常提交\n git status # 看改动了什么\ngit add . # 暂存全部改动\ngit add src/app.js # 只暂存指定文件\ngit commit -m \"feat: 新增搜索功能\"\ngit push\n分支\n git switch -c feature/search # 新建并切换到新分支\ngit switch main # 切回主干\ngit branch -d feature/search # 删除已合并分支\ngit merge feature/search # 合并分支\n查看历史\n git log --oneline --graph --all\ngit diff # 未暂存的改动\ngit diff --staged # 已暂存的改动\ngit show <commit> # 查看某次提交\n回退与修复\n 场景 命令 \n --- --- \n 撤销工作区某个文件的修改 git restore <file> \n 取消暂存 git restore --staged <file> \n 修改上一条提交信息 git commit --amend \n 回退到某次提交（保留改动） git reset --soft <commit> \ngit reset --hard、git push --force 会丢失数据，动手前先确认没有别人的提交。\n提交信息约定\n一个清晰的提交信息大致长这样：\n feat: 新增 Markdown 目录自动生成\nfix: 修复移动端侧边栏遮挡内容\ndocs: 补充新增章节的说明\nrefactor: 抽离高亮逻辑\n \n前缀用 feat / fix / docs / style / refactor / chore，一眼就能看懂这次改动的性质。\n常见问题\n推不上去，提示 non-fast-forward？\n说明远程有你本地没有的提交，先拉取再合并：\n git pull --rebase\ngit push\n \n改错了文件想整体丢弃？\n用 git restore . 只影响工作区，不会动提交历史，比硬回退安全。"
+    },
+    {
+      "slug": "basics/linux-commands",
+      "file": "content/basics/linux-commands.md",
+      "title": "Linux 命令速查",
+      "section": "编程基础",
+      "order": 2,
+      "tags": [
+        "Linux",
+        "Shell"
+      ],
+      "description": "文件、进程、网络、权限四类高频命令，遇到再查。",
+      "updated": "2026-12-09",
+      "words": 623,
+      "searchText": "Linux 命令速查\n文件与目录\n ls -lah # 列出文件（含隐藏文件、人类可读大小）\ncd /var/log # 切换目录\npwd # 当前路径\ncp -r src dest # 递归复制\nmv old.txt new.txt # 移动 / 重命名\nrm -rf build # 递归删除（谨慎）\nfind . -name \".log\" # 按名字查找\ndu -sh # 查看各目录占用\n文本处理\n cat access.log # 输出文件内容\ntail -f app.log # 实时跟踪日志\ngrep -rn \"timeout\" . # 递归搜索并显示行号\nsed -i 's/old/new/g' config.yml # 批量替换\nawk '{print $1}' access.log # 取第一列\nwc -l file.txt # 统计行数\n进程与端口\n ps aux grep node # 查找进程\ntop # 资源占用\nkill -9 <pid> # 强制结束进程\nlsof -i :8080 # 谁占用了 8080 端口\n权限\n 数字 含义 \n --- --- \n 7 读 + 写 + 执行 \n 6 读 + 写 \n 5 读 + 执行 \n 4 只读 \n chmod 755 deploy.sh # 所有者可读写执行，其他人可读可执行\nchown -R www:www site # 修改属主\n网络\n curl -I https://example.com # 只看响应头\nping -c 4 github.com # 连通性\nssh user@1.2.3.4 # 远程登录\nscp file.txt user@host:/tmp/ # 远程复制\n磁盘与系统\n df -h # 磁盘剩余空间\nfree -h # 内存占用\nuname -a # 系统信息\nuptime # 运行时长与负载"
+    },
+    {
+      "slug": "guide/markdown-cheatsheet",
+      "file": "content/guide/markdown-cheatsheet.md",
+      "title": "Markdown 语法速查",
+      "section": "入门指南",
+      "order": 2,
+      "tags": [
+        "Markdown",
+        "排版"
+      ],
+      "description": "写笔记时最常用的语法，复制即可用。",
+      "updated": "2026-12-09",
+      "words": 636,
+      "searchText": "Markdown 语法速查\n标题\n用 # 表示层级，一级到六级。笔记正文建议从二级开始用，一级留给标题本身。\n强调\n- 加粗：文字\n- 斜体：文字\n- 删除线：文字\n- 行内代码： npm run build \n列表\n无序列表用 -，有序列表用 1.，缩进两个空格即可嵌套：\n- 第一章\n - 第一节\n - 第二节\n- 第二章\n需要待办清单时，写成 - [ ] 与 - [x]：\n- [x] 搭建知识库站点\n- [ ] 补充课程笔记\n- [ ] 整理读书摘录\n引用\n好记性不如烂笔头。\n引用块也支持嵌套列表与代码。\n表格\n 命令 说明 \n --- --- \n git status 查看工作区状态 \n git log 查看提交历史 \n代码块\n在三个反引号后写语言名，会自动着色并出现复制按钮：\n const chapters = manifest.chapters\n .filter((c) => c.section === '读书笔记')\n .sort((a, b) => a.order - b.order);\nconsole.log(共 ${chapters.length} 篇);\n \n def summarize(text: str, limit: int = 120) -> str:\n \"\"\"截取摘要\"\"\"\n return text[:limit] + ('…' if len(text) > limit else '')\n \n #!/usr/bin/env bash\nset -euo pipefail\nnode scripts/build-manifest.mjs\n链接与图片\n- 外部链接：GitHub\n- 站内章节：开始使用\n- 图片：说明文字，把图片放进仓库任意目录，用相对路径引用即可\n分隔线\n \n--- 单独一行就是上面这条线。"
+    },
+    {
+      "slug": "guide/start-here",
+      "file": "content/guide/start-here.md",
+      "title": "开始使用：如何新增一个章节",
+      "section": "入门指南",
+      "order": 1,
+      "tags": [
+        "使用说明",
+        "Markdown",
+        "GitHub"
+      ],
+      "description": "三步把一篇新的 Markdown 笔记变成站点里的章节。",
+      "updated": "2026-12-09",
+      "words": 980,
+      "searchText": "开始使用\n这个知识库没有数据库、没有后端，所有内容就是仓库里的 Markdown 文件。新增一章 = 新增一个 .md 文件。\n三步新增章节\n1. 在 content/ 下新建一个文件夹（即\"分卷\"，例如 content/notes/）。\n2. 在里面新建 任意名字.md，开头写上元信息（见下）。\n3. 提交并推送，GitHub Actions 会自动重新生成目录并部署。\n分卷名会显示在左侧栏，同一个 section 的文件会归到一组。\n文件的开头：元信息\n每篇笔记顶部用三条横线包裹一段信息，站点据此显示标题、分组与摘要：\n \ntitle: 我的第一篇笔记\nsection: 读书笔记\norder: 1\ntags: [心理学, 摘要]\ndescription: 一句话说明这篇笔记讲什么。\nupdated: 2026-12-09\n \n正文从这里开始……\n \n 字段 是否必填 作用 \n --- --- --- \n title 否 章节标题；不写则取正文第一个一级标题 \n section 否 左侧栏的分卷名；不写则取文件夹名 \n order 否 同分卷内的排序，数字小的在前 \n tags 否 卡片上显示的标签，写成 [a, b] \n description 否 卡片与搜索结果的摘要 \n updated 否 更新时间，用于首页\"最近更新\" \n已经做好的互动功能\n- 全文搜索：按 Ctrl + K（macOS 为 ⌘ K）或直接按 /，标题与正文一起搜。\n- 目录导航：右侧自动生成本篇的二级、三级标题目录，滚动时高亮当前小节。\n- 代码复制：鼠标移到代码块上，右上角出现\"复制\"按钮。\n- 深浅色主题：右上角切换，选择会被记住。\n- 上一篇 / 下一篇：按目录顺序自动串联。\n- 锚点分享：点击标题右侧的 # 可复制该小节的直链。\n内容放在哪里\n content/\n├── guide/\n│ ├── start-here.md\n│ └── markdown-cheatsheet.md\n├── basics/\n│ ├── git-commands.md\n│ └── linux-commands.md\n└── notes/\n └── reading-notes.md\n \n文件夹可以随意增加，层级不限；层级越深，slug 越长，但访问方式不变。\n本地预览\n如果你想把仓库拉到本地改，先启动一个静态服务再打开页面（直接双击 index.html 会因为浏览器限制读不到目录文件）：\n node scripts/build-manifest.mjs\nnpx serve .\n \n改完 Markdown 记得重新运行一次生成脚本，或者直接推送让 Actions 处理。"
+    },
+    {
+      "slug": "notes/reading-notes",
+      "file": "content/notes/reading-notes.md",
+      "title": "读书笔记模板",
+      "section": "读书笔记",
+      "order": 1,
+      "tags": [
+        "模板",
+        "读书笔记"
+      ],
+      "description": "一份可以直接套用的读书笔记骨架：结论先行，证据在后。",
+      "updated": "2026-12-09",
+      "words": 362,
+      "searchText": "读书笔记模板\n当成模板用：复制这篇的结构，把内容换成你正在读的书。标题、分卷、order 改掉就是新的一章。\n一句话结论\n用一段话说明这本书解决了什么问题、给了什么答案。写不出来，说明还没读懂。\n基本信息\n 项目 内容 \n --- --- \n 书名 《》 \n 作者 \n 阅读时间 2026.12 \n 推荐指数 ★★★★☆ \n核心观点\n1. 第一观点 —— 作者是怎么论证的，用了什么案例。\n2. 第二观点 —— 与你原有认知的冲突在哪里。\n3. 第三观点 —— 可以立刻用在什么地方。\n摘录\n摘录原文，注明页码或章节位置，方便回查。\n—— 第 3 章\n我的理解\n不要复述，写自己的话：哪些地方被说服了，哪些地方存疑。\n- 被说服的点：\n- 仍存疑的点：\n- 可以验证的做法：\n行动清单\n- [ ] 把这章的方法用一次，记录结果\n- [ ] 找一本相反立场的书对照阅读\n- [ ] 整理成 5 分钟可以讲给别人的版本\n相关笔记\n- Git 常用命令\n- Markdown 语法速查"
+    }
+  ]
+}

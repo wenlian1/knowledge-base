@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习笔记</title>
+<meta name="description" content="一个用 Markdown 维护的静态知识库">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a04a2e'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23f6f4ef' font-family='serif'%3E%E8%A8%98%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-view="home">
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+
+  <a class="brand" href="#/" aria-label="回到首页">
+    <span class="brand-mark">記</span>
+    <span class="brand-text">
+      <strong id="brandTitle">学习笔记</strong>
+      <small>KNOWLEDGE BASE</small>
+    </span>
+  </a>
+
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="searchInput" type="search" placeholder="搜索章节或内容…" autocomplete="off" spellcheck="false" aria-label="搜索">
+    <kbd id="searchHint">Ctrl K</kbd>
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="search-meta" id="searchMeta"></div>
+      <ul class="search-list" id="searchList"></ul>
+    </div>
+  </div>
+
+  <div class="topbar-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="切换深浅色">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
+    </button>
+    <a class="icon-btn" id="repoLink" href="#" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 00-2.9 17.9c.46.08.63-.2.63-.44v-1.6c-2.55.55-3.09-1.08-3.09-1.08-.42-1.06-1.02-1.35-1.02-1.35-.84-.57.06-.56.06-.56.92.06 1.4.94 1.4.94.82 1.4 2.15 1 2.68.77.08-.6.32-1 .58-1.24-2.04-.23-4.18-1.02-4.18-4.55 0-1 .36-1.83.94-2.47-.1-.23-.41-1.17.09-2.44 0 0 .77-.25 2.53.94a8.8 8.8 0 014.6 0c1.76-1.2 2.53-.94 2.53-.94.5 1.27.19 2.21.09 2.44.58.64.94 1.46.94 2.47 0 3.54-2.15 4.31-4.2 4.54.33.28.62.84.62 1.7v2.52c0 .24.17.53.64.44A9.2 9.2 0 0012 2.8z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-label">目录</div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot">
+        <span id="chapterCount">—</span>
+        <span class="dot">·</span>
+        <span>Markdown 驱动</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <article class="article" id="article"></article>
+    <nav class="pager" id="pager" hidden></nav>
+    <footer class="site-foot">
+      <span>© <span id="year"></span> 学习笔记</span>
+      <span class="dot">·</span>
+      <a href="#" id="editLink" target="_blank" rel="noopener">在 GitHub 上编辑</a>
+    </footer>
+  </main>
+
+  <aside class="toc-side" id="tocSide">
+    <div class="toc-title">本篇目录</div>
+    <nav class="toc" id="toc"></nav>
+  </aside>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<script src="assets/js/markdown.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
